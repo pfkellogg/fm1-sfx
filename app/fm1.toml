@@ -1,0 +1,20 @@
+# BIG SCREEN SFX's build settings (tools/build.py)
+name = "BIG-SCREEN-SFX"
+mirror = true                  # FM-1 Big Screen: the screen, lights and remote on a computer, tablet or TV
+id_prefix = "FM-1_433"          # package identity (each firmware its own)
+usb_manufacturer = "aikellogg"
+usb_product = "SFX FM-1"
+o2 = ["sfx.c", "recipes.c", "icons.c", "trims.c"]
+words = "words.tsv"
+ble = false
+companion = true
+tagline = "sound effects for people making movies: 224 sounds, all made as they play"
+repo = "https://github.com/pfkellogg/fm1-sfx"
+licence = "MIT"
+credits = "BIG SCREEN SFX is built on fm1-base by Charles Vestal (MPL-2.0). Pictures: Noto Color Emoji (Google, SIL Open Font License 1.1)."
+author = "Patrick Kellogg"
+description = "Sound effects for people making movies. 14 banks of 16 sounds (footsteps, doors, fights, sci-fi, weather, animals, birds, vehicles, explosions, horror, cartoon, tech, crowds, transitions), every one synthesised as it plays so no two hits are the same. Distance, pitch, length and variation on the knobs; 14 spaces from a room to a canyon, a phone or underwater; slow-mo, flyby, trailer boom, muffle, old film, pan and latch; a slate for sync and a cue pass to record and play back. Shows big, with a picture of every sound, in FM-1 Big Screen."
+tags = ["experimental", "sampler", "utility"]
+install = "https://github.com/pfkellogg/fm1-sfx"
+site = "https://aikellogg.com"
+screenshot = "docs/img/screen-playing.png"

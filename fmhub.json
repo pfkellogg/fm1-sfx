@@ -1,0 +1,9 @@
+{
+  "what": "Sound effects for people making movies. 224 sounds in 14 banks, from footsteps and doors to animals, weather, sci-fi and explosions, each synthesised as it plays so no two hits are alike, with a picture of every sound. Spaces, slow-mo, flyby, a slate, a cue recorder and a step sequencer.",
+  "author": "Patrick Kellogg",
+  "displayname": "BIG SCREEN SFX",
+  "kinds": ["other"],
+  "image": "docs/card.png",
+  "color": "#FFC440",
+  "sounds": "own: every sound synthesised by the firmware as it plays; the demo MP3s are recordings of it"
+}

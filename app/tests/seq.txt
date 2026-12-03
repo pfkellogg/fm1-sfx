@@ -1,0 +1,39 @@
+wait 700
+wav seq.wav
+tap SEQ
+wait 300
+shot q_open.png
+tap PLAY
+wait 2400
+shot q_play.png
+key 1 down 100
+wait 60
+key 1 up
+wait 400
+turn PRESET 2
+wait 300
+key 0 down 100
+wait 50
+key 0 up
+key 4 down 100
+wait 50
+key 4 up
+key 7 down 100
+wait 50
+key 7 up
+wait 2600
+shot q_edit.png
+turn K1 10
+wait 2500
+tap SEQ
+wait 400
+shot q_keys.png
+key 11 down 100
+wait 300
+key 11 up
+wait 2000
+press SEQ
+wait 1000
+release SEQ
+wait 1500
+wavstop

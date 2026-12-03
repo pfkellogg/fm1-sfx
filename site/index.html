@@ -1,0 +1,185 @@
+<title>BIG SCREEN SFX</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, a little showbiz
+   IDEA a foley stage: the FM-1 is the prop table, every key a sound on it
+   PICTURE the FM-1's whole panel drawn large: screen, 8 knobs, 14 buttons in their real order, 27 keys wearing the bank's pictures
+   COLOUR film black, amber, cream, record red
+   TYPE Big Shoulders Display + Inter
+   LAYOUT laptop: title and bank strip on top, the panel full width with its caption at right; phone: title, panel, caption, banks */
+:root{color-scheme:dark;--bg:#111114;--panel:#1c1c22;--body:#2a2a31;--edge:#3a3a44;--ink:#f3ead6;--mute:#a9a39a;--amb:#ffc440;--red:#e8322f}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{height:14px;background:repeating-linear-gradient(90deg,var(--bg) 0 8px,#3b3b44 8px 18px,var(--bg) 18px 26px);background-color:var(--bg);opacity:.9}
+h1{font:800 clamp(44px,7vw,84px)/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.01em;margin:0;color:var(--amb)}
+.lede{font-size:clamp(17px,1.8vw,20px);max-width:44em;margin:.6em 0 0;color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.facts{display:flex;gap:22px;flex-wrap:wrap}
+.fact b{display:block;font:800 40px/1 "Big Shoulders Display",sans-serif;color:var(--ink)}
+.fact span{font-size:13px;color:var(--mute)}
+.banks{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.banks button{font:600 13px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:999px;padding:7px 12px 7px 8px;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:36px}
+.banks button[aria-pressed=true]{background:var(--c);color:#111;border-color:var(--c)}
+.banks button:focus-visible,.key:focus-visible,.btn:focus-visible,.knob:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.ico{width:28px;height:28px;background:url(icons.png) no-repeat;background-size:448px 420px;flex:none}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.fm1{background:linear-gradient(#34343c,#25252b);border:1px solid #47474f;border-radius:22px;padding:18px;box-shadow:inset 0 1px 0 #55555e}
+.row1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.screen{width:clamp(150px,22vw,240px);aspect-ratio:1;border-radius:6px;border:6px solid #0b0b0d;background:#000;image-rendering:pixelated;display:block}
+.knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
+.knob{background:none;border:0;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px;font:600 11px Inter,sans-serif;text-align:center}
+.knob i{width:clamp(34px,4.4vw,52px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6c6c76,#25252b 70%);border:2px solid #15151a;position:relative;display:block}
+.knob i::after{content:"";position:absolute;left:50%;top:10%;width:3px;height:32%;background:var(--amb);border-radius:2px;transform:translateX(-50%) rotate(var(--r,30deg));transform-origin:50% 125%}
+.knob small{color:var(--mute);font-weight:500;font-size:11px;line-height:1.2}
+.btns{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin:18px 0 12px}
+.btn{background:#1b1b20;border:1px solid #0e0e11;border-radius:6px;color:var(--ink);font:700 10px Inter,sans-serif;padding:9px 0 7px;cursor:pointer;position:relative}
+.btn.lit{background:#4b3a12;color:var(--amb);box-shadow:0 0 10px #ffc44055}
+.btn em{display:block;font-style:normal;font-weight:500;color:var(--mute);font-size:9.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.kb{position:relative;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;height:clamp(120px,15vw,170px)}
+.key{background:linear-gradient(#fbf6ea,#e6dfcf);border:0;border-radius:0 0 6px 6px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px}
+.key .ico{width:clamp(18px,2.4vw,30px);height:clamp(18px,2.4vw,30px)}
+.key.on{background:var(--c)}
+.blk{position:absolute;top:0;width:calc(100%/16*.62);height:58%;background:linear-gradient(#2c2c33,#0d0d10);border:0;border-radius:0 0 4px 4px;cursor:pointer;color:var(--mute);font:700 11px Inter,sans-serif;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.blk.on{background:var(--c);color:#111}
+.cap{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:20px;position:sticky;top:16px}
+.cap .big{width:96px;height:96px;background:url(icons.png) no-repeat;background-size:1536px 1440px}
+.cap h2{font:800 34px/1.05 "Big Shoulders Display",sans-serif;margin:12px 0 4px;letter-spacing:.01em}
+.cap .tag{font-size:13px;font-weight:600}
+.cap p{margin:.6em 0 0;color:var(--ink)}
+.cap .how{color:var(--mute);font-size:14px}
+audio{width:100%;margin-top:14px}
+h3{font:800 32px/1.05 "Big Shoulders Display",sans-serif;margin:0 0 14px;color:var(--amb)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:8px 10px 8px 0;border-top:1px solid var(--edge);vertical-align:top}
+td:first-child{font-weight:700;color:var(--amb);white-space:nowrap;width:1%}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shots figure{margin:0}
+.shots img{width:100%;border-radius:6px;border:4px solid #000;image-rendering:pixelated;display:block}
+.shots figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 18px;margin-top:6px}
+.list div{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}
+.list .ico{width:24px;height:24px}
+.held{color:var(--amb);font-size:12px}
+.note{color:var(--mute);font-size:14px;max-width:60em}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.cap{position:static}.two{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row1{grid-template-columns:minmax(0,1fr)}.screen{margin:0 auto}.btns{grid-template-columns:repeat(7,minmax(0,1fr))}.btn em{font-size:9px}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.fm1{padding:12px}}
+@media(prefers-reduced-motion:no-preference){.key,.blk,.btn{transition:background .15s}}
+</style>
+
+<div class="strip"></div>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>BIG SCREEN SFX</h1>
+      <p class="lede">Sound effects for people making movies, played on the M-VAVE FM-1's keys in time with your picture. Every sound is made as it plays, so no two hits are ever the same.</p>
+    </div>
+    <div class="facts"><div class="fact"><b>224</b><span>sounds</span></div><div class="fact"><b>14</b><span>banks</span></div><div class="fact"><b>14</b><span>spaces</span></div><div class="fact"><b>0 KB</b><span>of recordings</span></div></div>
+  </div>
+  <div class="banks" id="banks" role="group" aria-label="Banks"></div>
+</div></header>
+
+<main>
+<section class="band" style="padding-top:0"><div class="wrap stage">
+  <div class="fm1" aria-label="The FM-1's panel">
+    <div class="row1">
+      <img class="screen" id="screen" src="scr-b05.png" alt="The FM-1's screen playing a sound">
+      <div class="knobs" id="knobs"></div>
+    </div>
+    <div class="btns" id="btns"></div>
+    <div class="kb" id="kb"></div>
+  </div>
+  <aside class="cap" id="cap" aria-live="polite"></aside>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h3>Every control</h3>
+    <div class="scroll"><table id="ctl"></table></div>
+  </div>
+  <div>
+    <h3>On the screen</h3>
+    <div class="shots">
+      <figure><img src="scr-b05.png" alt=""><figcaption>The sound you just played, big</figcaption></figure>
+      <figure><img src="scr-map.png" alt=""><figcaption>HOME: the bank's key map</figcaption></figure>
+      <figure><img src="scr-help.png" alt=""><figcaption>HOME again: the controls</figcaption></figure>
+      <figure><img src="scr-fx.png" alt=""><figcaption>Stadium, flyby and boom on</figcaption></figure>
+      <figure><img src="scr-b09.png" alt=""><figcaption>Horror &amp; tension</figcaption></figure>
+      <figure><img src="scr-seq.png" alt=""><figcaption>SEQ: the sequencer, 8 tracks of 16 steps</figcaption></figure>
+    </div>
+    <p class="note">In FM-1 Big Screen the same screen fills a computer, tablet or TV, with the knobs and lights big beside it.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h3>The sequencer</h3>
+    <p>A tap on <b>SEQ</b> turns the keys into a step sequencer: 8 tracks of 16 steps, a sound effect on each, its picture at the left of its row and the playhead moving across. It starts with a foley beat: a kick for the bass drum, a slap for the snare, gravel for the hi-hat, a pop, a dog and a laser.</p>
+    <div class="scroll"><table>
+      <tr><td>White keys</td><td>The 16 steps of the track, on or off. They light where the steps are.</td></tr>
+      <tr><td>Black keys, OCT</td><td>The track, 1 to 8. It plays its sound.</td></tr>
+      <tr><td>PRESETS, SELECT</td><td>The track's bank and sound, each played as you turn.</td></tr>
+      <tr><td>KNOB 1, 2, 3</td><td>Tempo, swing, the track's volume. KNOB 4: variation.</td></tr>
+      <tr><td>PLAY, REC, SAVE</td><td>Start or stop the loop, clear the track, keep the pattern.</td></tr>
+      <tr><td>SEQ</td><td>Back to the keys with the loop still playing: play over it.</td></tr>
+    </table></div>
+  </div>
+  <div><img src="scr-seq.png" alt="The sequencer on the FM-1's screen" style="width:100%;max-width:360px;border:4px solid #000;border-radius:6px;image-rendering:pixelated;display:block"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h3 id="lt">All 224 sounds</h3>
+  <p class="note">White keys, low to high. Each black key plays the sound on the white key to its left, bigger. <span class="held">●</span> keeps going while you hold the key, or with LATCH.</p>
+  <div id="all"></div>
+  <p class="note" style="margin-top:28px">Built on fm1-base by Charles Vestal (MPL-2.0). Pictures: Noto Color Emoji by Google (SIL Open Font License 1.1). Demo recorded from the firmware in the FM-1 simulator. Made by Patrick Kellogg, aikellogg.com.</p>
+</div></section>
+</main>
+<div class="strip"></div>
+
+<script>
+{
+const KNOBS=[["SELECT","One sound in pitch across the keys, or MAP"],["ALGORITHM","The space: room to canyon, phone, underwater"],["PRESETS","The bank"],["MASTER","Volume"],["KNOB 1","Distance: close to far"],["KNOB 2","Pitch: bigger or smaller"],["KNOB 3","Length: ¼× to 4×"],["KNOB 4","Variation: each hit different"]];
+const BTNS=[["OCT-","Bank down","The bank before. PRESETS does the same."],["OCT+","Bank up","The next bank."],["HOME","Key map","The bank's key map with every picture and name; press again for the controls, again to go back."],["EDIT","Muffle","From behind a wall or a closed door."],["SEL","Pan","Center, left, right, random (each hit somewhere else), or a sweep across."],["ENV","Boom","A trailer's low hit under every sound."],["LFO","Flyby","Each sound passes left to right, up in pitch coming and down going: Doppler."],["FX","Slow-mo","An octave down, twice as long, more room."],["GLO","Old film","Mono, thin, with the crackle of an old print."],["ARP","Latch","Held sounds keep going after you let go. Press the key again to stop it."],["SEQ","Sequencer","A tap opens the sequencer: 8 tracks of 16 steps, the white keys are the steps. Held a second: the slate, a beep then a clap to sync with the picture."],["SAVE","Save","Keeps your settings and the cue pass."],["REC","Record","Records a cue pass: every key you play, in time. Press again to stop."],["PLAY","Play","Plays the cue pass back. Press again to stop."]];
+const SPACES="DRY, ROOM, HALL, CAVE, CHURCH, OUTDOORS, CANYON, STADIUM, TUNNEL, PHONE, RADIO, WALKIE-TALKIE, MEGAPHONE, UNDERWATER";
+const WHITE=[0,2,4,6,7,9,11,12,14,16,18,19,21,23,24,26];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const title=s=>s.toLowerCase().replace(/(^|[\s-])\w/g,m=>m.toUpperCase());
+let banks=[],cur=0;
+const pos=(id,px)=>{const k=px/64;return `-${(id%16)*64*k}px -${Math.floor(id/16)*64*k}px`};
+const ico=(id,px)=>`<i class="ico" style="width:${px}px;height:${px}px;background-size:${1024*px/64}px ${960*px/64}px;background-position:${pos(id,px)}"></i>`;
+const sid=(b,i)=>b*17+1+i;
+const cap=document.getElementById('cap');
+function show(html){cap.innerHTML=html}
+function showSound(i,big){const b=banks[cur],s=b.s[i];show(`<div class="big" style="background-position:${pos(sid(cur,i),96)}"></div><h2>${esc(title(s[0]))}${big?' <span style="color:var(--mute);font-size:22px">bigger</span>':''}</h2><div class="tag" style="color:${b.c}">${esc(title(b.n))}${s[1]?' · keeps going while held':''}</div><p class="how">${big?'A black key: the sound on the white key to its left, lower, longer and louder.':'A white key. KNOB 1 to 4 set how far, how big, how long and how different each hit is.'}</p>${demo()}`)}
+function demo(){return `<p class="how" style="margin-top:14px">A demo scene, recorded from the firmware: a stormy night, footsteps, a door, a dog, an owl, a car, an explosion in a canyon, a horror sting, a BRAAAM and a slide whistle.</p><audio controls preload="none" src="demo-scene.mp3"></audio>`}
+function intro(){show(`<div class="big" style="background-position:${pos(sid(cur,0),96)}"></div><h2>Tap a key, a knob or a button</h2><p class="how">Each one says what it does. Pick a bank above and the keys wear its sounds.</p>${demo()}`)}
+function drawBanks(){document.getElementById('banks').innerHTML=banks.map((b,i)=>`<button style="--c:${b.c}" aria-pressed="${i===cur}" data-b="${i}">${ico(i*17,22)}${esc(title(b.n))}</button>`).join('')}
+function drawKeys(){
+  const b=banks[cur],kb=document.getElementById('kb');
+  kb.style.setProperty('--c',b.c);
+  let h=WHITE.map((k,w)=>`<button class="key" data-w="${w}" aria-label="${esc(title(b.s[w][0]))}">${ico(sid(cur,w),28)}</button>`).join('');
+  let w=0;
+  for(let k=0;k<27;k++){if(WHITE.includes(k)){w++;continue}h+=`<button class="blk" data-w="${w-1}" aria-label="${esc(title(b.s[w-1][0]))}, bigger" style="left:calc(100%/16*${w} - 100%/16*.31)">+</button>`}
+  kb.innerHTML=h;
+}
+function drawAll(){
+  document.getElementById('all').innerHTML=banks.map((b,bi)=>`<h4 style="font:800 22px 'Big Shoulders Display',sans-serif;color:${b.c};margin:22px 0 4px;display:flex;align-items:center;gap:8px">${ico(bi*17,28)}${bi+1}. ${esc(title(b.n))}</h4><div class="list">${b.s.map((s,i)=>`<div>${ico(sid(bi,i),24)}<span>${esc(title(s[0]))}${s[1]?' <span class="held">●</span>':''}</span></div>`).join('')}</div>`).join('');
+}
+document.getElementById('knobs').innerHTML=KNOBS.map((k,i)=>`<button class="knob" data-k="${i}"><i style="--r:${-40+i*23}deg"></i>${esc(k[0])}<small>${esc(k[1])}</small></button>`).join('');
+document.getElementById('btns').innerHTML=BTNS.map((b,i)=>`<button class="btn" data-x="${i}">${esc(b[0])}<em>${esc(b[1])}</em></button>`).join('');
+document.getElementById('ctl').innerHTML=[["Keys","White: a sound each. Black: the bigger one of the white key to its left. A soft tap is a quieter hit."],...KNOBS.map(k=>[k[0],k[0]==='ALGORITHM'?'The space: '+SPACES:k[1]]),...BTNS.map(b=>[b[0],b[1]+'. '+b[2]]),["MIDI","Notes in play the keys, a program change picks the bank; every key you play goes out as a note."]].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.b!==undefined){cur=+t.dataset.b;drawBanks();drawKeys();showSound(0,false);return}
+  if(t.classList.contains('key')||t.classList.contains('blk')){document.querySelectorAll('.key.on,.blk.on').forEach(x=>x.classList.remove('on'));t.classList.add('on');showSound(+t.dataset.w,t.classList.contains('blk'));return}
+  if(t.dataset.k!==undefined){const k=KNOBS[+t.dataset.k];show(`<h2>${esc(k[0])}</h2><p>${esc(k[0]==='ALGORITHM'?'The space every sound is in: '+SPACES+'.':k[1]+'.')}</p>${demo()}`);return}
+  if(t.dataset.x!==undefined){document.querySelectorAll('.btn.lit').forEach(x=>x.classList.remove('lit'));t.classList.add('lit');const b=BTNS[+t.dataset.x];show(`<h2>${esc(b[0])}: ${esc(b[1])}</h2><p>${esc(b[2])}</p>${demo()}`)}
+});
+fetch('banks.json').then(r=>r.json()).then(d=>{banks=d;cur=5;drawBanks();drawKeys();intro();drawAll()}).catch(()=>{show('<p>The sound list could not load.</p>')});
+}
+</script>

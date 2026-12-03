@@ -1,0 +1,4 @@
+app/build/
+samples/render/
+__pycache__/
+art/sheet_small.png

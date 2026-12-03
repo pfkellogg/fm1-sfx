@@ -1,0 +1,289 @@
+wait 700
+wav tour.wav
+shot s_boot.png
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b00.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b01.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b02.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b03.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b04.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b05.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b06.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b07.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b08.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b09.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b10.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b11.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b12.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+turn PRESET 1
+wait 300
+key 0 down 110
+wait 700
+key 0 up
+wait 900
+key 9 down 110
+wait 700
+key 9 up
+shot b13.png
+wait 900
+key 16 down 110
+wait 700
+key 16 up
+wait 900
+key 23 down 110
+wait 700
+key 23 up
+wait 900
+tap HOME
+wait 300
+shot map.png
+tap HOME
+wait 300
+shot help.png
+tap HOME
+wait 200
+turn ALGO 6
+wait 200
+tap LFO
+tap ENV
+wait 200
+key 7 down 120
+wait 500
+shot fx.png
+key 7 up
+wait 3000
+tap SEQ
+wait 1500
+shot slate.png
+wavstop
